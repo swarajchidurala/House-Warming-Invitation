@@ -60,8 +60,8 @@ body::before {
 .top-left-decoration { top: 0; left: 0; width: 120px; }
 .left-side-decoration { top: 50%; left: 0; transform: translateY(-50%) scaleX(-1); width: 60px; }
 .right-side-decoration { top: 50%; right: 0; transform: translateY(-50%); width: 60px; }
-.right-bottom-decoration { bottom: -15px; right: 40%; width: 30px; opacity: 0.9; }
-.left-bottom-decoration { bottom: -15px; left: -25%; width: -10px; opacity: 0.9; }
+.right-bottom-decoration { bottom: -15px; right: 40%; width: 30px; opacity: 0.5; }
+.left-bottom-decoration { bottom: -15px; left: -25%; width: -10px; opacity: 0.5; }
 .bottom-decoration { bottom: -100px; left: 50%; transform: scaleX(-1); width: 100px; }
 
 /* ----------------------------- */
