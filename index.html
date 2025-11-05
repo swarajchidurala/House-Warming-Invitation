@@ -1,79 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>House Warming Invitation</title>
-  <link href="https://fonts.googleapis.com/css?family=Arvo" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="icon.png" type="image/x-icon">
+  <title>EduPlatform</title>
   <link href="https://fonts.googleapis.com/css?family=Dancing+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Reset and base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f9f9f9;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Splash Container */
+    .ganesh {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.5rem;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    /* Ganesh Image */
+    #lo {
+      width: 35vw;
+      max-width: 200px;
+      height: auto;
+      animation: scaleUp 1s ease-in-out;
+    }
+
+    /* Logo Text Container */
+    .logo {
+      color: #e25c67;
+      font-weight: 900;
+      font-family: 'Dancing Script', cursive;
+      letter-spacing: -1px;
+      /* text-transform: uppercase; */
+      font-size: clamp(1rem, 5vw, 2rem);
+      display: inline-block;
+    }
+
+    /* Animate each letter */
+    .logo span {
+      display: inline-block;
+      opacity: 0;
+      transform: scale(0);
+      animation: zoomLetter 0.4s ease forwards;
+    }
+
+    /* Keyframes */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes scaleUp {
+      from { transform: scale(0.8); }
+      to { transform: scale(1); }
+    }
+
+    @keyframes zoomLetter {
+      0% { opacity: 0; transform: scale(0); }
+      60% { opacity: 1; transform: scale(1.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .fade-out {
+      animation: fadeOut 1s ease-out forwards;
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; transform: scale(1.2); }
+    }
+
+    /* Responsive Tweaks */
+    @media (max-width: 768px) {
+      #lo {
+        width: 45vw;
+        max-width: 150px;
+      }
+      .logo {
+        font-size: clamp(1rem, 6vw, 1.5rem);
+      }
+    }
+
+    @media (max-width: 480px) {
+      #lo {
+        width: 55vw;
+        max-width: 120px;
+      }
+      .logo {
+        font-size: clamp(0.9rem, 7vw, 1.3rem);
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="sakura-falling"></div>
-  <section id="media"></section>
-
-  <!-- Decorations -->
-  <img src="top-right.png" alt="image-top-right" class="top-right-decoration">
-  <img src="top-left.png" alt="image-top-left" class="top-left-decoration">
-  <!-- <img src="banana-leaf.png" alt="image-left-side" class="left-side-decoration">
-  <img src="banana-leaf.png" alt="image-right-side" class="right-side-decoration"> -->
-  <div class="right-bottom-decoration"><script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.5/dist/dotlottie-wc.js" type="module"></script>
-<dotlottie-wc src="https://lottie.host/b317809b-a38e-4aa1-a13a-a12293e694ba/7hm6NDPi73.lottie" style="width: 300px;height: 300px" autoplay></dotlottie-wc></dotlottie-wc></div>
-  <div class="left-bottom-decoration" ><script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.5/dist/dotlottie-wc.js" type="module"></script>
-<dotlottie-wc src="https://lottie.host/b317809b-a38e-4aa1-a13a-a12293e694ba/7hm6NDPi73.lottie" style="width: 300px;height: 300px" autoplay ></dotlottie-wc></dotlottie-wc></div>
-  <img src="coconut.png" alt="image-coconut" class="bottom-decoration">
-
-  <!-- Ganesh Entry Animation -->
   <div class="ganesh fade-in delay-1 move-ganesh">
-    <img src="Ganesh.png" alt="image-ganesh">
-    <h2>|| Om Shri Ganeshaya Namaha ||</h2>
+    <img src="Ganesh.png" alt="Lord Ganesh" id="lo">
+    <h1 class="logo" id="logoText">||&nbsp;&nbsp;&nbsp; Om &nbsp;&nbsp; Shri &nbsp; Ganeshaya&nbsp; Namaha&nbsp;&nbsp;&nbsp; ||</h1>
   </div>
 
-  <!-- Main Invitation Content -->
-  <div class="container">
-    <div class="wrap title">
-      <h3 class="fade-in delay-1" style="font-family: 'Dancing Script', cursive;
-  color: #874562;
-  font-size: 46px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  margin: 0px 0;">House warming invitation </h3>
-      <h1 class="fade-in delay-2">Enagandula's Family</h1>
-      <h1 class="fade-in delay-3" style="color: #874562;">Invited By</h1>
-      <h1 class="fade-in delay-4"> <span style="  font-family: 'Dancing Script', cursive; font-size: 22px; color: #e25c67;
-  margin-top: 6px;">Smt</span> Radhika & <span style="  font-family: 'Dancing Script', cursive; font-size: 22px; color: #e25c67;
-  margin-top: 6px;">Sri</span> Vijay Kumar</h1>
-      <!-- <h3 class="fade-in delay-5">House warming invitation on <br>08th November 2025</h3> -->
-      <!-- <h4 class="fade-in delay-6">Home is the nicest word there is. Celebrate our new chapter with us in our new space!</h4> -->
-      <h2 class="fade-in delay-7">On</h2>
-      <p class="fade-in delay-8">
-        <span class="date">08th November 2025, 03:25am Onwards</span>
-      </p>
-      <p class="fade-in delay-9">
-        At <span class="place">Venkatashwara Colony, Rallaguda, Shamshabad 501218</span>
-      </p>
-    </div>
-    <div id="time" class="fade-in delay-10 "></div>
-    
-    <div class="actions fade-in delay-11">
-      <a href="https://maps.app.goo.gl/uCPCJ3CmuwUAGTms6?g_st=aw" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
-        <p>Click here for directions </p>
-        <div class="venue">LOCATION</div>
-        <p class="dance-med fade-in delay-12" style="margin-top: 6px;">Let's celebrate</p>
-      </a>
-    </div>
+  <script>
+    // Function: Animate letters one by one
+    const logo = document.getElementById('logoText');
+    const text = logo.textContent;
+    logo.textContent = ''; // clear original text
 
-    <p class="footer fade-in delay-13">
-      Can't wait to celebrate this auspicious moment of our family with you! <br><span></span>
-    </p>
-    <p class="happiness fade-in delay-14">Join us in our happiness!<br></p>
-  </div>
-  
-  <canvas id="dotlottie-canvas" style="width: 300px; height: 300px;"></canvas>
+    // Wrap each letter in span
+    [...text].forEach((letter, i) => {
+      const span = document.createElement('span');
+      span.textContent = letter;
+      span.style.animationDelay = `${i * 0.05}s`; // delay for each letter
+      logo.appendChild(span);
+    });
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/timoschaefer/jQuery-Sakura/jquery-sakura.min.js"></script>
-  <script src="script.js"></script>
+    // Wait 1.8 seconds, then fade out and redirect
+    setTimeout(() => {
+      document.querySelector(".ganesh").classList.add("fade-out");
+    }, 3000); // after animation finishes
+
+    // Redirect after fade-out completes
+    setTimeout(() => {
+      window.location.href = "main.html"; // Change this to your next page
+    }, 4000);
+  </script>
 </body>
 </html>

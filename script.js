@@ -27,3 +27,19 @@ var x = setInterval(function () {
     if (timeEl) timeEl.innerHTML = "THANK YOU FOR JOINING US!";
   }
 }, 1000);
+
+let viewCount = localStorage.getItem('page_view_count');
+
+    if (viewCount === null) {
+      viewCount = 0;
+    }
+
+    // Increment the count
+    viewCount++;
+
+    // Save it back
+    localStorage.setItem('page_view_count', viewCount);
+
+    // Display it
+    // document.getElementById('viewCount').textContent = viewCount;
+    console.log("Page view count: " + viewCount);
